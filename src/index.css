@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-charcoal-950 text-gray-200 font-body antialiased;
+}
+
+::selection {
+  @apply bg-gold-500/30 text-white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0c10;
+}
+::-webkit-scrollbar-thumb {
+  background: #2f3444;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+  .glass-card-hover {
+    transition: all 0.3s ease;
+  }
+  .glass-card-hover:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-4px);
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 text-charcoal-950 font-semibold rounded-full px-6 py-3 transition-all duration-300 active:scale-95;
+  }
+  .btn-gold:hover {
+    box-shadow: 0 0 32px rgba(212, 175, 55, 0.4);
+    filter: brightness(1.1);
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 border border-white/15 text-gray-200 font-medium rounded-full px-6 py-3 transition-all duration-300 active:scale-95;
+  }
+  .btn-ghost:hover {
+    border-color: rgba(212, 175, 55, 0.5);
+    color: #e6c87a;
+  }
+  .section-eyebrow {
+    @apply text-gold-500 text-xs font-semibold uppercase tracking-[0.25em];
+  }
+  .input-dark {
+    @apply w-full bg-charcoal-800/80 border border-white/10 rounded-xl px-4 py-3 text-gray-200 placeholder-gray-500 outline-none transition-colors duration-200;
+  }
+  .input-dark:focus {
+    border-color: rgba(212, 175, 55, 0.6);
+    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.3);
+  }
+  .input-dark::placeholder {
+    color: #6b7280;
+  }
+}
+
+.text-gradient-gold {
+  background: linear-gradient(to right, #f0dfa8, #d4af37, #f0dfa8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
